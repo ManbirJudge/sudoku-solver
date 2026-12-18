@@ -1,19 +1,18 @@
 # Sudoku Solver
+A computer-vision based sudoku solver for Android.
+
+## Implementation
+- Model trained using TensorFlow. Converted to LiteRT format.
+- *Back-tracking algorithm* with only 2 deterministic rules (naked singles and hidden singles) in C++. 
+- Android app written in Kotlin (older Android Views instead of Jetpack Compose). Uses OpenCV and LiteRT under NDK.
+
 ## Structure
 - `archive` - Contains some older files; now replaced or not needed.
 - `benchmark` - Benchmarks for our solver. Includes `solver` as sub-project.
 - `digit-model-trainer` - As the name says, digit model training script (Python + TensorFlow).
 - `solver` - The solving algorithm.
 - `SudokuSolver` - Android project - integrates `solver` and final model file from `digit-model-trainer`.
-<!-- ## TODOs
-- Error handling.
-- Manual page.
-- Calibration page.
-- How to use page.
-- Configuration.
-  - More options.
-  - Saving.
-- Ads. -->
+
 ## Changelog
 ### September 2026
 - Added guessing; can solve every valid Sudoku now (which it couldn't before).
